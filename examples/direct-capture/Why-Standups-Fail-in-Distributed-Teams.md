@@ -44,7 +44,7 @@ The third idea is the most novel/actionable one - the other two are fairly well-
 
 - [[Async-Written-Updates-Reduce-Interruptions-Not-Just-Meeting-Time]] (new)
 - [[Timezone-Spread-Breaks-the-Daily-Cadence]] (extend)
-- [[Standups-Need-Explicit-Coordination-Design-in-Distributed-Teams]] (merge target - see atomic-note-3-merge-target.md)
+- [[Standups-Need-Explicit-Coordination-Design-in-Distributed-Teams]] (merge target)
 
 ## Related
 
