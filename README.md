@@ -4,7 +4,7 @@ A portable knowledge-synthesis methodology for LLM-based knowledge management sy
 
 ## Why
 
-Most AI knowledge tools either do plain RAG over unstructured chunks, or let an agent write free-form notes with no discipline about provenance, staleness, or how confidently a claim should be trusted. This package is the alternative: a small number of well-defined note types, an explicit lifecycle for turning a source into permanent knowledge, and machine-checkable credibility fields - extracted from a knowledge base that has run this discipline in practice, then genericised for any host system.
+Most AI knowledge tools either do plain RAG over unstructured chunks, or let an agent write free-form notes with no discipline about provenance, staleness, or how confidently a claim should be trusted. This package is the alternative: a small number of well-defined note types, an explicit lifecycle for turning a source into permanent knowledge, and explicit credibility fields - extracted from a knowledge base that has run this discipline in practice, then genericised for any host system.
 
 ## Contents
 
@@ -128,7 +128,7 @@ The sixth note type, `deep-research`, exists to enforce this:
 4. **Run the standard synthesise workflow against those literature notes** - never against the deep-research artifact. Atomic notes inherit credibility from the primary sources, landing at `established`/`informed`.
 5. **Back-link and optionally upgrade**: once the artifact's Critical Review is actually filled in and its claims have been checked against the captured sources, its own `status` can move to `synthesised` and `verification-status` to `source-traceable`.
 
-The full step-by-step prompt for this lives in `prompts/ingest-deep-research.md`; the template is `skill/zettellm/templates/deep-research-note.md`.
+The full step-by-step workflow for this is in `skill/zettellm/SKILL.md`'s Deep-research workflow section; the template is `skill/zettellm/templates/deep-research-note.md`.
 
 ## Credibility
 
@@ -233,12 +233,10 @@ Notes with no `source-credibility` set are flagged as "credibility unmarked" - n
 The general pattern, regardless of host:
 
 1. Confirm the host has (or can be given) a place to store markdown-ish notes with frontmatter, and some cross-reference mechanism.
-2. Add the six templates (`skill/zettellm/templates/`) as-is, or adapt their frontmatter to the host's existing schema if it already has one (see `integrations/wikillm.md` and `integrations/openclaw.md` for worked examples of extending an existing schema rather than replacing it).
-3. Wire the workflow (`prompts/synthesise.md`, or `skill/zettellm/` if the host supports the agentskills.io skill format) into whatever the host uses to invoke instructions - a skill, a slash command, a system prompt, a project-instructions field.
+2. Add the six templates (`skill/zettellm/templates/`) as-is, or adapt their frontmatter to the host's existing note schema if it already has one.
+3. Wire the workflow into whatever the host uses to invoke instructions - drop `skill/zettellm/` in as-is if the host supports the agentskills.io skill format, or paste the relevant sections of this README into the host's system prompt, project-instructions file, or slash command otherwise.
 4. Confirm Tier 1 validation actually runs before a synthesis is considered done.
 5. If the host has its own lint/health-check mechanism already, extend it (per the Validation section above) rather than adding a second one.
-
-See `integrations/` for six worked bootstraps: Claude Code, OpenAI Codex, Hermes, WikiLLM, Claude Cowork, and OpenClaw.
 
 ### Declaring project context in AGENTS.md/CLAUDE.md
 
@@ -262,7 +260,7 @@ Do not report a synthesis run complete until every one of these passes on the no
 
 - Every wikilink/reference created in this run resolves to an existing note (or a deliberate not-yet-created stub - flag it, don't silently drop it).
 - Every new note with a non-trivial filename/slug has the matching human-readable alias/title, so name-based links resolve.
-- Required frontmatter fields for the note's type are present - checked against `schemas/frontmatter.schema.json` where the host can run a JSON Schema validator, checked manually field-by-field where it can't.
+- Required frontmatter fields for the note's type are present - checked manually field-by-field against the type's template.
 - Credibility fields are internally consistent - `evaluation-method: modified-craap` only appears on deep-research/AI-generated sources, never claimed as `established` without a human-authored source behind it.
 - No newly created note is left with zero inbound links (a fresh orphan).
 
@@ -315,7 +313,7 @@ Distinct from the mechanical checks above - the "is this actually good" criteria
 
 ### Extending an existing lint mechanism instead of duplicating
 
-If the host system already has its own health-check or lint mechanism, extend it with the checks above rather than building a second, parallel one. See the relevant `integrations/*.md` file for specifics.
+If the host system already has its own health-check or lint mechanism, extend it with the checks above rather than building a second, parallel one.
 
 ## Section ownership
 
@@ -381,23 +379,20 @@ A generic chatbot can get away with confident, unlabeled prose. This methodology
 
 | Path | What it is |
 |---|---|
-| `schemas/` | A JSON Schema for the frontmatter of all six note types, with a fixture-based validation test |
-| `skill/zettellm/` | A portable, `agentskills.io`-format skill package (`name: zettellm`, matching its folder name) - drop it into any compatible host as-is. Includes `templates/`, the six ready-to-use note templates (one per note type) and this package's single canonical copy of them |
-| `prompts/` | The same workflows as plain prose, for hosts with no skills mechanism |
-| `integrations/` | Six worked bootstraps: Claude Code, OpenAI Codex, Hermes, WikiLLM, Claude Cowork, OpenClaw |
-| `examples/` | Two small, fully worked pipelines - a direct capture and a deep-research ingestion |
+| `README.md` | This file - the full methodology spec, the pitch, and the repo map |
+| `AGENTS.md` | Instructions for anyone (human or AI) contributing to this repo itself |
+| `skill/zettellm/` | A portable, `agentskills.io`-format skill package (`name: zettellm`, matching its folder name) - drop it into any compatible host as-is. Includes `templates/`, the six ready-to-use note templates (one per note type), and `references/`, the self-contained conceptual/procedural guides the skill draws on |
 
 ## Quick start
 
 1. Read the Concepts and Workflow sections above for the core mental model.
 2. Read the Adopting this methodology section to see what's required versus optional for your use case.
-3. Find your system in `integrations/` for a concrete bootstrap.
-4. If your system speaks the `agentskills.io` skill format, drop `skill/zettellm/` in as-is - see `integrations/claude-code.md`, `codex.md`, `hermes.md`, or `wikillm.md` for the exact path. Otherwise, use `prompts/` directly.
-5. Walk through `examples/direct-capture/` and `examples/deep-research-ingestion/` to see the whole pipeline concretely before running it on real content.
+3. If your host speaks the `agentskills.io` skill format, drop `skill/zettellm/` in as-is. Otherwise, paste the relevant sections of this README into your host's system prompt, project-instructions file, or slash command.
+4. Declare your knowledge-base path and any house-style choices in your project's `AGENTS.md`/`CLAUDE.md` - see "Declaring project context" above.
 
 ## The one rule that matters most
 
-Never synthesise atomic notes directly from an AI-generated research report. See the Workflow section above ("Deep-research artifacts") and `examples/deep-research-ingestion/` for why, and exactly how to do it instead.
+Never synthesise atomic notes directly from an AI-generated research report. See the Workflow section above ("Deep-research artifacts") for why, and exactly how to do it instead.
 
 ## License
 

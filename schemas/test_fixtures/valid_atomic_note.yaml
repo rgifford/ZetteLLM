@@ -1,9 +1,0 @@
-type: atomic-note
-title: "Middle-Pass Rule Counters Lost-in-the-Middle Bias"
-created: "2026-07-10"
-source: "Some-Literature-Note"
-source-credibility: informed
-evaluation-method: sift
-verification-status: source-traceable
-tags: [synthesis, llm]
-structure-note: "Knowledge-Management-MOC"

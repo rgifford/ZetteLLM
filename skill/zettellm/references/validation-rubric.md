@@ -13,7 +13,7 @@ Do not report a synthesis run complete until every one of these passes on the no
 
 - Every wikilink/reference created in this run resolves to an existing note (or a deliberate not-yet-created stub - flag it, don't silently drop it).
 - Every new note with a non-trivial filename/slug has the matching human-readable alias/title, so name-based links resolve.
-- Required frontmatter fields for the note's type are present - checked against `schemas/frontmatter.schema.json` where the host can run a JSON Schema validator, checked manually field-by-field where it can't.
+- Required frontmatter fields for the note's type are present - checked manually field-by-field against the type's template.
 - Credibility fields are internally consistent - `evaluation-method: modified-craap` only appears on deep-research/AI-generated sources, never claimed as `established` without a human-authored source behind it.
 - No newly created note is left with zero inbound links (a fresh orphan).
 
