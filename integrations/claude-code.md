@@ -4,7 +4,7 @@ This is the reference implementation - the methodology in this repository was ex
 
 ## Bootstrap
 
-Drop `skill/` into `.claude/skills/note-synthesis/` in the target project (or copy `skill/SKILL.md`'s content into `.claude/commands/synthesise.md` as a lighter-weight slash command, if a skill's auto-invocation isn't wanted). No path adaptation needed beyond the destination folder.
+Drop `skill/zettellm/` into `.claude/skills/zettellm/` in the target project (or copy `skill/zettellm/SKILL.md`'s content into `.claude/commands/synthesise.md` as a lighter-weight slash command, if a skill's auto-invocation isn't wanted). No rename needed - the folder name already matches the skill's `name:` field.
 
 ## Deep-research
 

@@ -37,7 +37,7 @@ def check_wikilinks(files, stems):
 
 
 def check_relative_paths(files):
-    # Look for backtick-quoted paths like `schemas/frontmatter.schema.json` or `skill/references/moc.md`
+    # Look for backtick-quoted paths like `schemas/frontmatter.schema.json` or `skill/zettellm/references/moc.md`
     path_re = re.compile(r"`((?:schemas|skill|prompts|integrations|examples)/[A-Za-z0-9_./-]+\.(?:md|json|py))`")
     broken = []
     for f in files:
@@ -60,9 +60,9 @@ def check_note_type_coverage():
     ]
     missing = []
     for nt in note_types:
-        template_path = os.path.join(ROOT, "skill", "templates", f"{nt}.md")
+        template_path = os.path.join(ROOT, "skill", "zettellm", "templates", f"{nt}.md")
         if not os.path.isfile(template_path):
-            missing.append(f"skill/templates/{nt}.md")
+            missing.append(f"skill/zettellm/templates/{nt}.md")
     return missing
 
 
@@ -96,7 +96,7 @@ def main() -> int:
 
     if ok:
         print(f"Checked {len(files)} markdown files.")
-        print("All wikilinks resolve, all relative-path references resolve, all six note types have a skill/templates/ entry.")
+        print("All wikilinks resolve, all relative-path references resolve, all six note types have a skill/zettellm/templates/ entry.")
         return 0
     return 1
 

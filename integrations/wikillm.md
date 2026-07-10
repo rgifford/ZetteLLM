@@ -4,7 +4,7 @@ Confirmed from github.com/Berkay2002/wikillm. Scaffolds `raw/` (immutable source
 
 ## Bootstrap
 
-1. Add `note-synthesis` as an additional skill (`skills/note-synthesis/SKILL.md`), reusing this package's `skill/SKILL.md` content near-verbatim - WikiLLM's harness is already `agentskills.io`-shaped, so no format translation is needed.
+1. Add `zettellm` as an additional skill (`skills/zettellm/SKILL.md`), reusing this package's `skill/zettellm/SKILL.md` content near-verbatim - WikiLLM's harness is already `agentskills.io`-shaped, so no format translation is needed.
 2. Extend WikiLLM's required-frontmatter set with `source-credibility`, `evaluation-method`, `verification-status` (and `ai-assisted` where relevant), rather than replacing its existing four fields.
 3. Add a corresponding check to WikiLLM's own `lint` skill so the new fields are actually enforced, not merely decorative.
 4. Treat WikiLLM's existing `SOURCES.md` provenance map as the integration point for this package's "Atomic Notes Extracted" concept, rather than adding a duplicate tracking mechanism.

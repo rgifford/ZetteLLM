@@ -1,10 +1,10 @@
 ---
-name: note-synthesis
+name: zettellm
 description: Decompose sources into permanent atomic/literature/structure notes with credibility scoring. Use when asked to synthesise, decompose into notes, extract knowledge, build a structure note/MOC, assess source credibility, ingest or synthesise AI research output, or validate/lint a knowledge base.
 version: 1.0.0
 ---
 
-# Note synthesis
+# ZetteLLM
 
 This skill packages the ZetteLLM methodology: three core note types (atomic, literature, structure), a credibility scoring system, a deep-research safeguard, and a two-tier validation pass. This file plus `templates/` and `references/` are fully self-contained - nothing here depends on anything outside this folder. If you obtained this skill as part of the ZetteLLM repository, its README has the fuller human-authored rationale, but it's optional further reading, not a dependency.
 

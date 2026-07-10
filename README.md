@@ -92,7 +92,7 @@ The full mechanics behind the lifecycle outlined in Concepts above.
    - **Merge** - an existing note already covers this; update it with the new evidence/source instead of duplicating.
    - **Conflicts** - an existing note makes a claim this candidate directly contradicts; create the new note and link both with `contradicts [[X]]`.
 5. **Propose a change plan and wait for approval** before creating anything - one table listing every note to be created or updated, its type, its dedup classification, and its credibility value (see the Credibility section below).
-6. **Create the approved notes** using the matching template from `skill/templates/`.
+6. **Create the approved notes** using the matching template from `skill/zettellm/templates/`.
 7. **Establish bidirectional links**: source note, structure note (`MapOfContent` field or equivalent), and 2-5 related existing notes - search for genuine conceptual overlap, don't just link the newest notes to each other.
 8. **Ripple check.** For each existing note in the same structure-note section as the new notes: does the new information change what that note says (new evidence, superseding data, a contradiction to flag) - not just whether it should gain a backlink? Propose content updates, not only link additions. Typical scale: 0-5 existing notes touched per run; more than that suggests over-rippling.
 9. **Run the Tier-1 validation pass** (see the Validation section below) on the notes just created. Do not report the run complete until it passes.
@@ -128,7 +128,7 @@ The sixth note type, `deep-research`, exists to enforce this:
 4. **Run the standard synthesise workflow against those literature notes** - never against the deep-research artifact. Atomic notes inherit credibility from the primary sources, landing at `established`/`informed`.
 5. **Back-link and optionally upgrade**: once the artifact's Critical Review is actually filled in and its claims have been checked against the captured sources, its own `status` can move to `synthesised` and `verification-status` to `source-traceable`.
 
-The full step-by-step prompt for this lives in `prompts/ingest-deep-research.md`; the template is `skill/templates/deep-research-note.md`.
+The full step-by-step prompt for this lives in `prompts/ingest-deep-research.md`; the template is `skill/zettellm/templates/deep-research-note.md`.
 
 ## Credibility
 
@@ -233,8 +233,8 @@ Notes with no `source-credibility` set are flagged as "credibility unmarked" - n
 The general pattern, regardless of host:
 
 1. Confirm the host has (or can be given) a place to store markdown-ish notes with frontmatter, and some cross-reference mechanism.
-2. Add the six templates (`skill/templates/`) as-is, or adapt their frontmatter to the host's existing schema if it already has one (see `integrations/wikillm.md` and `integrations/openclaw.md` for worked examples of extending an existing schema rather than replacing it).
-3. Wire the workflow (`prompts/synthesise.md`, or `skill/` if the host supports the agentskills.io skill format) into whatever the host uses to invoke instructions - a skill, a slash command, a system prompt, a project-instructions field.
+2. Add the six templates (`skill/zettellm/templates/`) as-is, or adapt their frontmatter to the host's existing schema if it already has one (see `integrations/wikillm.md` and `integrations/openclaw.md` for worked examples of extending an existing schema rather than replacing it).
+3. Wire the workflow (`prompts/synthesise.md`, or `skill/zettellm/` if the host supports the agentskills.io skill format) into whatever the host uses to invoke instructions - a skill, a slash command, a system prompt, a project-instructions field.
 4. Confirm Tier 1 validation actually runs before a synthesis is considered done.
 5. If the host has its own lint/health-check mechanism already, extend it (per the Validation section above) rather than adding a second one.
 
@@ -242,7 +242,7 @@ See `integrations/` for six worked bootstraps: Claude Code, OpenAI Codex, Hermes
 
 ### Declaring project context in AGENTS.md/CLAUDE.md
 
-`skill/` is deliberately generic and path-agnostic - it describes note types, workflow, and credibility rules, but has no way to know where a given project's actual notes live. Declare that context in the host project's own `AGENTS.md`/`CLAUDE.md` (or equivalent project-instructions file), not in `skill/` itself - that's what keeps `skill/` portable across different vaults and hosts.
+`skill/zettellm/` is deliberately generic and path-agnostic - it describes note types, workflow, and credibility rules, but has no way to know where a given project's actual notes live. Declare that context in the host project's own `AGENTS.md`/`CLAUDE.md` (or equivalent project-instructions file), not in `skill/zettellm/` itself - that's what keeps it portable across different vaults and hosts.
 
 At minimum, declare:
 
@@ -382,7 +382,7 @@ A generic chatbot can get away with confident, unlabeled prose. This methodology
 | Path | What it is |
 |---|---|
 | `schemas/` | A JSON Schema for the frontmatter of all six note types, with a fixture-based validation test |
-| `skill/` | A portable, `agentskills.io`-format skill package - drop it into any compatible host as-is. Includes `skill/templates/`, the six ready-to-use note templates (one per note type) and this package's single canonical copy of them |
+| `skill/zettellm/` | A portable, `agentskills.io`-format skill package (`name: zettellm`, matching its folder name) - drop it into any compatible host as-is. Includes `templates/`, the six ready-to-use note templates (one per note type) and this package's single canonical copy of them |
 | `prompts/` | The same workflows as plain prose, for hosts with no skills mechanism |
 | `integrations/` | Six worked bootstraps: Claude Code, OpenAI Codex, Hermes, WikiLLM, Claude Cowork, OpenClaw |
 | `examples/` | Two small, fully worked pipelines - a direct capture and a deep-research ingestion |
@@ -392,7 +392,7 @@ A generic chatbot can get away with confident, unlabeled prose. This methodology
 1. Read the Concepts and Workflow sections above for the core mental model.
 2. Read the Adopting this methodology section to see what's required versus optional for your use case.
 3. Find your system in `integrations/` for a concrete bootstrap.
-4. If your system speaks the `agentskills.io` skill format, drop `skill/` in as-is - see `integrations/claude-code.md`, `codex.md`, `hermes.md`, or `wikillm.md` for the exact path. Otherwise, use `prompts/` directly.
+4. If your system speaks the `agentskills.io` skill format, drop `skill/zettellm/` in as-is - see `integrations/claude-code.md`, `codex.md`, `hermes.md`, or `wikillm.md` for the exact path. Otherwise, use `prompts/` directly.
 5. Walk through `examples/direct-capture/` and `examples/deep-research-ingestion/` to see the whole pipeline concretely before running it on real content.
 
 ## The one rule that matters most
