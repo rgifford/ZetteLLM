@@ -1,6 +1,6 @@
 # Worked example: deep-research ingestion
 
-Demonstrates the rule from `docs/02-workflow.md` / `prompts/ingest-deep-research.md`: an AI-generated research report never feeds atomic-note synthesis directly. Read in order:
+Demonstrates the rule from the Workflow section of `README.md` / `prompts/ingest-deep-research.md`: an AI-generated research report never feeds atomic-note synthesis directly. Read in order:
 
 1. `Zettelkasten-Style-Methodologies-in-AI-Agent-Tooling.md` - the captured AI report itself. Note its credibility fields (`exploratory`/`modified-craap`) and that its Critical Review is genuinely filled in, not left as a placeholder - which is why its `verification-status` has already moved to `source-traceable` rather than staying at the `unverified` default.
 2. `WikiLLM-Project-Documentation.md` and `Memory-Wiki-Plugin-Documentation.md` - the report's two cited primary sources, captured independently and credibility-ranked (`informed` and `established` respectively - notice neither is `exploratory`, because only credible sources get promoted to literature notes).

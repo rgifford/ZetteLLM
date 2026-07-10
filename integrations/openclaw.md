@@ -16,4 +16,4 @@ OpenClaw's evidence schema is a strong native fit: each `evidence[]` item alread
 
 ## Validation
 
-`wiki lint` plus `reports/contradictions.md`/`stale-pages.md`/`low-confidence.md`/`claim-health.md` already cover most of Tier 2. Extend the confidence/evidence checks with this methodology's per-note-type rubric (`docs/05-validation.md`) rather than building a separate report.
+`wiki lint` plus `reports/contradictions.md`/`stale-pages.md`/`low-confidence.md`/`claim-health.md` already cover most of Tier 2. Extend the confidence/evidence checks with this methodology's per-note-type rubric (see the Validation section of `README.md`) rather than building a separate report.

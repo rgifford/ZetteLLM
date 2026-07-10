@@ -6,7 +6,7 @@ version: 1.0.0
 
 # Note synthesis
 
-This skill packages the ZetteLLM methodology: three core note types (atomic, literature, structure), a credibility scoring system, a deep-research safeguard, and a two-tier validation pass. This file plus `templates/` and `references/` are fully self-contained - nothing here depends on anything outside this folder. If you obtained this skill as part of the ZetteLLM repository, its `docs/` folder has the fuller human-authored rationale, but it's optional further reading, not a dependency.
+This skill packages the ZetteLLM methodology: three core note types (atomic, literature, structure), a credibility scoring system, a deep-research safeguard, and a two-tier validation pass. This file plus `templates/` and `references/` are fully self-contained - nothing here depends on anything outside this folder. If you obtained this skill as part of the ZetteLLM repository, its README has the fuller human-authored rationale, but it's optional further reading, not a dependency.
 
 ## Routing
 

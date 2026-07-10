@@ -15,7 +15,7 @@ A focused workflow for creating a new structure note or updating an existing one
 2. Identify which section the new/changed note(s) belong to. If none fit, that's a signal either the note is miscategorised or the structure note needs a new section - don't force a fit.
 3. Add the link (with a one-line description) to that section.
 4. Update the `updated` frontmatter field.
-5. Check for **structure-note consistency** (`docs/05-validation.md` Tier 2, check 5): every note that claims this structure note in its own frontmatter is actually listed here, and every note listed here actually exists.
+5. Check for **structure-note consistency** (Validation section of `README.md`, Tier 2, check 5): every note that claims this structure note in its own frontmatter is actually listed here, and every note listed here actually exists.
 
 ## What a structure note is not
 

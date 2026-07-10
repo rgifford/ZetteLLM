@@ -37,8 +37,8 @@ def check_wikilinks(files, stems):
 
 
 def check_relative_paths(files):
-    # Look for backtick-quoted paths like `docs/03-credibility.md` or `skill/references/moc.md`
-    path_re = re.compile(r"`((?:docs|schemas|skill|prompts|integrations|examples)/[A-Za-z0-9_./-]+\.(?:md|json|py))`")
+    # Look for backtick-quoted paths like `schemas/frontmatter.schema.json` or `skill/references/moc.md`
+    path_re = re.compile(r"`((?:schemas|skill|prompts|integrations|examples)/[A-Za-z0-9_./-]+\.(?:md|json|py))`")
     broken = []
     for f in files:
         text = open(f, encoding="utf-8").read()

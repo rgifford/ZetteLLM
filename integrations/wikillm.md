@@ -15,4 +15,4 @@ WikiLLM has no fan-out research capability of its own - it only ingests sources 
 
 ## Validation
 
-Extend WikiLLM's existing `lint` skill (already checks required fields, cross-references, duplicates) with the credibility-consistency and deep-research-discipline checks from `docs/05-validation.md`, rather than adding a second, parallel lint mechanism.
+Extend WikiLLM's existing `lint` skill (already checks required fields, cross-references, duplicates) with the credibility-consistency and deep-research-discipline checks from the Validation section of `README.md`, rather than adding a second, parallel lint mechanism.

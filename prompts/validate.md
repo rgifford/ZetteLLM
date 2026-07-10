@@ -1,6 +1,6 @@
 # Validate (full health check)
 
-The Tier 2 pass from `docs/05-validation.md`. Not run automatically - invoke this on demand, or periodically (e.g. weekly).
+The Tier 2 pass from the Validation section of `README.md`. Not run automatically - invoke this on demand, or periodically (e.g. weekly).
 
 ## Scope
 
@@ -13,7 +13,7 @@ Run in order, skip any the caller has scoped out:
 1. **Orphan pages** - list every note with no inbound links from anywhere in the base.
 2. **Missing backlinks** - sample 20-30 notes (prioritise recently modified); for each, check whether the notes it links to link back.
 3. **Empty or missing structural fields** - missing structure-note field, missing `source-credibility` where required, empty Related/Detail sections.
-4. **Currency/aging** - apply the signal hierarchy from `docs/05-validation.md` (deprecation language > draft markers > successor link > newer-same-topic-note > recency alone). Age alone only earns an `aging` flag, never a demotion.
+4. **Currency/aging** - apply the signal hierarchy from the Validation section of `README.md` (deprecation language > draft markers > successor link > newer-same-topic-note > recency alone). Age alone only earns an `aging` flag, never a demotion.
 5. **Structure-note consistency** - every note a structure note links to actually exists as a file; every note claiming membership in a structure note is actually listed there.
 6. **Contradiction detection** - expensive; skip by default, run only when explicitly requested ("deep validate" / "check for contradictions").
 7. **Unresolvable wikilinks and missing aliases** - build a resolver set of every note's filename/slug plus every declared alias; flag any cross-reference whose target matches neither.

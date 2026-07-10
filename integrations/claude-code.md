@@ -12,4 +12,4 @@ This methodology's `prompts/ingest-deep-research.md` is itself a port of a worki
 
 ## Validation
 
-Fold the Tier 1 check (`docs/05-validation.md`) into the end of whatever slash command or skill invokes synthesis, so it always runs. Tier 2 can be its own separate command, invoked on demand or as part of a periodic review habit.
+Fold the Tier 1 check (see the Validation section of `README.md`) into the end of whatever slash command or skill invokes synthesis, so it always runs. Tier 2 can be its own separate command, invoked on demand or as part of a periodic review habit.
