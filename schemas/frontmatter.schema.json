@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rgifford77/zettellm/schemas/frontmatter.schema.json",
+  "title": "ZetteLLM note frontmatter",
+  "type": "object",
+  "required": ["type", "title", "created"],
+  "properties": {
+    "type": {
+      "enum": [
+        "atomic-note",
+        "literature-note",
+        "structure-note",
+        "decision-note",
+        "procedure-note",
+        "deep-research-note"
+      ]
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "created": { "type": "string" },
+    "updated": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "structure-note": { "type": "string" },
+    "source": { "type": "string" },
+    "source-type": { "type": "string" },
+    "source-kind": { "type": "string" },
+    "url": { "type": "string" },
+    "date-consumed": { "type": "string" },
+    "status": { "type": "string" },
+    "source-credibility": { "enum": ["established", "informed", "exploratory"] },
+    "evaluation-method": { "enum": ["craap", "sift", "modified-craap", "internal-exempt"] },
+    "verification-status": { "enum": ["unverified", "source-traceable", "claims-verified"] },
+    "ai-assisted": { "enum": ["none", "ai-summarised"] },
+    "project": { "type": "string" },
+    "decision-makers": { "type": "array", "items": { "type": "string" } },
+    "domain": { "type": "string" },
+    "last-verified": { "type": "string" },
+    "topic": { "type": "string" },
+    "ai-model": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "literature-note" } } },
+      "then": { "required": ["source-credibility", "evaluation-method", "verification-status", "ai-assisted"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "atomic-note" } } },
+      "then": { "required": ["source-credibility", "evaluation-method", "verification-status"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "deep-research-note" } } },
+      "then": {
+        "required": ["topic", "ai-model", "status", "source-credibility", "evaluation-method", "verification-status"],
+        "properties": {
+          "evaluation-method": { "const": "modified-craap" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "decision-note" } } },
+      "then": { "required": ["status", "project"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "procedure-note" } } },
+      "then": { "required": ["domain", "last-verified"] }
+    }
+  ]
+}

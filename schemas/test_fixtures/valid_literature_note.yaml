@@ -1,0 +1,14 @@
+type: literature-note
+title: "Lost in the Middle: How Language Models Use Long Contexts"
+created: "2026-07-10"
+source-type: paper
+source-kind: academic
+url: "https://arxiv.org/abs/2307.03172"
+date-consumed: "2026-07-10"
+status: unprocessed
+source-credibility: established
+evaluation-method: craap
+verification-status: source-traceable
+ai-assisted: none
+tags: [llm, context-window]
+structure-note: "Knowledge-Management-MOC"

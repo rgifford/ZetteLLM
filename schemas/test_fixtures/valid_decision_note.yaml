@@ -1,0 +1,7 @@
+type: decision-note
+title: "Decision - Use MIT License"
+created: "2026-07-10"
+status: active
+project: "ZetteLLM"
+decision-makers: ["Richard Gifford"]
+tags: [licensing]
