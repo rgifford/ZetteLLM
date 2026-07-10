@@ -9,10 +9,9 @@ This file is for any agent (human or AI) working *on* this repo - contributing, 
 | Path | Role |
 |---|---|
 | `docs/` | The full methodology spec - source of truth for every rule and convention |
-| `templates/` | The six note-type templates, one file each |
 | `schemas/frontmatter.schema.json` | Machine-checkable schema for all six note types |
 | `schemas/test_schema.py` + `schemas/test_fixtures/` | The schema's validation test |
-| `skill/` | The portable skill package - `SKILL.md` + `references/` (condensed copies of `docs/`/`templates/`) |
+| `skill/` | The portable, fully self-contained skill package - `SKILL.md`, `skill/templates/` (the six note-type templates, single canonical copy), `skill/references/` (condensed, standalone conceptual/procedural guides - no dependency on anything outside `skill/`) |
 | `prompts/` | The same workflows as plain prose, for hosts with no skills mechanism |
 | `integrations/` | Six per-system bootstrap docs |
 | `examples/` | Two worked, self-contained pipelines |
@@ -22,10 +21,10 @@ This file is for any agent (human or AI) working *on* this repo - contributing, 
 
 - **No em dashes or en dashes** anywhere in authored prose. Use hyphens or rewrite the sentence.
 - **No PARA vault paths, no Canva or personal-vault content.** This package was extracted from a private vault and fully genericised - it must stay that way. Don't reintroduce vault-specific assumptions.
-- **The credibility vocabulary is fixed.** `source-credibility` (`established`/`informed`/`exploratory`), `evaluation-method` (`craap`/`sift`/`modified-craap`/`internal-exempt`), `verification-status` (`unverified`/`source-traceable`/`claims-verified`), `ai-assisted` (`none`/`ai-summarised`) - these exact names and enum values are shared across `docs/03-credibility.md`, every template, the schema, and `skill/references/credibility-conventions.md`. If you rename or extend one, update all four together.
-- **`skill/references/{moc,literature-note,atomic-note,decision-note,procedure-note,deep-research-note}.md` are deliberate verbatim copies of the matching files in `templates/`.** The duplication is intentional - `skill/` must be self-contained enough to copy out of this repo alone into a host system's skills directory. If you change a template, re-copy it into `skill/references/`; don't let them drift.
-- **Every note type needs three-way coverage**: a template in `templates/`, a copy in `skill/references/`, and an entry in `schemas/frontmatter.schema.json`'s `type` enum (with its conditional `required` block if it has type-specific fields). Adding a seventh note type means touching all three.
-- **`docs/` is the source of truth; `skill/references/` and `prompts/` are condensed derivatives.** When a rule changes, update the `docs/` file first, then propagate to whichever of `skill/references/`, `prompts/`, and `templates/` restate it.
+- **The credibility vocabulary is fixed.** `source-credibility` (`established`/`informed`/`exploratory`), `evaluation-method` (`craap`/`sift`/`modified-craap`/`internal-exempt`), `verification-status` (`unverified`/`source-traceable`/`claims-verified`), `ai-assisted` (`none`/`ai-summarised`) - these exact names and enum values are shared across `docs/03-credibility.md`, every template in `skill/templates/`, the schema, and `skill/references/credibility-conventions.md`. If you rename or extend one, update all four together.
+- **`skill/` must stay fully self-contained.** Nothing under `skill/` may reference `docs/` or any other path outside `skill/` - it has to work as a standalone copy dropped into another host's skills directory, per the README. `skill/references/*.md` are condensed but complete: they carry the same operational content as the matching `docs/` file, not just a pointer to it.
+- **Every note type needs two-way coverage**: a template in `skill/templates/` and an entry in `schemas/frontmatter.schema.json`'s `type` enum (with its conditional `required` block if it has type-specific fields). Adding a seventh note type means touching both.
+- **`docs/` is the source of truth; `skill/templates/`, `skill/references/`, and `prompts/` are condensed derivatives.** When a rule changes, update the `docs/` file first, then propagate to whichever of `skill/templates/`, `skill/references/`, and `prompts/` restate it.
 
 ## Before considering a change done
 

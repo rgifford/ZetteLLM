@@ -5,7 +5,7 @@ A focused workflow for creating a new structure note or updating an existing one
 ## Creating a new structure note
 
 1. Confirm a genuine cluster of notes exists that needs a navigational hub - don't create one for two or three notes that could just cross-link directly.
-2. Use `templates/moc.md`. Pick 3-7 section headings representing real subdomains within the topic, not arbitrary buckets.
+2. Use `skill/templates/moc.md`. Pick 3-7 section headings representing real subdomains within the topic, not arbitrary buckets.
 3. List the notes belonging to each section, each with a one-line description.
 4. Set each listed note's `structure-note` frontmatter field to point back here.
 

@@ -59,7 +59,7 @@ Questions this research raised that need further investigation. (human-owned)
 
 ## Atomic Notes Extracted
 
-Links to permanent notes created from this artifact's *cited primary sources* - never notes synthesised straight from this artifact's own prose (see docs/02-workflow.md). (append-only)
+Links to permanent notes created from this artifact's *cited primary sources* - never notes synthesised straight from this artifact's own prose. (append-only)
 
 -
 

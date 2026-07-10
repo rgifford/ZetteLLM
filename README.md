@@ -11,9 +11,8 @@ Most AI knowledge tools either do plain RAG over unstructured chunks, or let an 
 | Path | What it is |
 |---|---|
 | `docs/` | The full methodology spec - concepts, workflow, credibility, adoption guidance, validation, section ownership, answer-side labeling |
-| `templates/` | Six ready-to-use note templates (one per note type) |
 | `schemas/` | A JSON Schema for the frontmatter of all six note types, with a fixture-based validation test |
-| `skill/` | A portable, `agentskills.io`-format skill package - drop it into any compatible host as-is |
+| `skill/` | A portable, `agentskills.io`-format skill package - drop it into any compatible host as-is. Includes `skill/templates/`, the six ready-to-use note templates (one per note type) and this package's single canonical copy of them |
 | `prompts/` | The same workflows as plain prose, for hosts with no skills mechanism |
 | `integrations/` | Six worked bootstraps: Claude Code, OpenAI Codex, Hermes, WikiLLM, Claude Cowork, OpenClaw |
 | `examples/` | Two small, fully worked pipelines - a direct capture and a deep-research ingestion |

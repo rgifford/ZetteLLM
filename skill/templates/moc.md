@@ -47,4 +47,4 @@ Brief description of this subdomain. (generated-owned)
 
 <!-- Everything above this line is generated-owned and safe to regenerate wholesale.
      Add human-owned annotations only inside a callout or between <!-- keep --> markers,
-     per docs/06-section-ownership.md. -->
+     per ../references/section-ownership.md. -->

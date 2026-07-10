@@ -29,4 +29,4 @@ Where this knowledge came from and the context it was captured in. (generated-ow
 
 ## Related
 
-- (3-7 links; use relationship-language prefixes where the relationship carries meaning - see docs/01-concepts.md)
+- (3-7 links; use relationship-language prefixes where the relationship carries meaning)

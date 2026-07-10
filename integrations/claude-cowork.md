@@ -9,7 +9,7 @@ Confirmed from official Anthropic documentation (support.claude.com, claude.com/
 There is no confirmed skill-file format for Cowork independent of its plugin system, so the file-drop approach used for Claude Code/Codex/Hermes/WikiLLM doesn't directly apply. Instead:
 
 1. Paste the condensed workflow from `prompts/synthesise.md` into the project's Instructions.
-2. Attach this repository's `templates/` folder as one of the project's Folders, so Claude can read the template shapes directly during a session.
+2. Attach this repository's `skill/templates/` folder as one of the project's Folders, so Claude can read the template shapes directly during a session.
 3. If the target Cowork plan supports plugins, try packaging `skill/` as a Cowork plugin skill - this is unconfirmed as `agentskills.io`-compatible, so treat it as "worth trying," not a guaranteed path, and fall back to the Instructions-paste approach if it doesn't work.
 
 ## Deep-research

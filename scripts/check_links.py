@@ -38,7 +38,7 @@ def check_wikilinks(files, stems):
 
 def check_relative_paths(files):
     # Look for backtick-quoted paths like `docs/03-credibility.md` or `skill/references/moc.md`
-    path_re = re.compile(r"`((?:docs|templates|schemas|skill|prompts|integrations|examples)/[A-Za-z0-9_./-]+\.(?:md|json|py))`")
+    path_re = re.compile(r"`((?:docs|schemas|skill|prompts|integrations|examples)/[A-Za-z0-9_./-]+\.(?:md|json|py))`")
     broken = []
     for f in files:
         text = open(f, encoding="utf-8").read()
@@ -60,12 +60,9 @@ def check_note_type_coverage():
     ]
     missing = []
     for nt in note_types:
-        template_path = os.path.join(ROOT, "templates", f"{nt}.md")
-        skill_ref_path = os.path.join(ROOT, "skill", "references", f"{nt}.md")
+        template_path = os.path.join(ROOT, "skill", "templates", f"{nt}.md")
         if not os.path.isfile(template_path):
-            missing.append(f"templates/{nt}.md")
-        if not os.path.isfile(skill_ref_path):
-            missing.append(f"skill/references/{nt}.md")
+            missing.append(f"skill/templates/{nt}.md")
     return missing
 
 
@@ -99,7 +96,7 @@ def main() -> int:
 
     if ok:
         print(f"Checked {len(files)} markdown files.")
-        print("All wikilinks resolve, all relative-path references resolve, all six note types have template + skill-reference coverage.")
+        print("All wikilinks resolve, all relative-path references resolve, all six note types have a skill/templates/ entry.")
         return 0
     return 1
 

@@ -25,7 +25,7 @@
 The general pattern, regardless of host:
 
 1. Confirm the host has (or can be given) a place to store markdown-ish notes with frontmatter, and some cross-reference mechanism.
-2. Add the six templates (`templates/`) as-is, or adapt their frontmatter to the host's existing schema if it already has one (see `integrations/wikillm.md` and `integrations/openclaw.md` for worked examples of extending an existing schema rather than replacing it).
+2. Add the six templates (`skill/templates/`) as-is, or adapt their frontmatter to the host's existing schema if it already has one (see `integrations/wikillm.md` and `integrations/openclaw.md` for worked examples of extending an existing schema rather than replacing it).
 3. Wire the workflow (`prompts/synthesise.md`, or `skill/` if the host supports the agentskills.io skill format) into whatever the host uses to invoke instructions - a skill, a slash command, a system prompt, a project-instructions field.
 4. Confirm Tier 1 validation actually runs before a synthesis is considered done.
 5. If the host has its own lint/health-check mechanism already, extend it (per [05-validation.md](05-validation.md)) rather than adding a second one.

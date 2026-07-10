@@ -13,7 +13,7 @@ The full mechanics behind the lifecycle outlined in [01-concepts.md](01-concepts
    - **Merge** - an existing note already covers this; update it with the new evidence/source instead of duplicating.
    - **Conflicts** - an existing note makes a claim this candidate directly contradicts; create the new note and link both with `contradicts [[X]]`.
 5. **Propose a change plan and wait for approval** before creating anything - one table listing every note to be created or updated, its type, its dedup classification, and its credibility value (see [03-credibility.md](03-credibility.md)).
-6. **Create the approved notes** using the matching template from `templates/`.
+6. **Create the approved notes** using the matching template from `skill/templates/`.
 7. **Establish bidirectional links**: source note, structure note (`MapOfContent` field or equivalent), and 2-5 related existing notes - search for genuine conceptual overlap, don't just link the newest notes to each other.
 8. **Ripple check.** For each existing note in the same structure-note section as the new notes: does the new information change what that note says (new evidence, superseding data, a contradiction to flag) - not just whether it should gain a backlink? Propose content updates, not only link additions. Typical scale: 0-5 existing notes touched per run; more than that suggests over-rippling.
 9. **Run the Tier-1 validation pass** (see [05-validation.md](05-validation.md)) on the notes just created. Do not report the run complete until it passes.
@@ -49,4 +49,4 @@ The sixth note type, `deep-research`, exists to enforce this:
 4. **Run the standard synthesise workflow against those literature notes** - never against the deep-research artifact. Atomic notes inherit credibility from the primary sources, landing at `established`/`informed`.
 5. **Back-link and optionally upgrade**: once the artifact's Critical Review is actually filled in and its claims have been checked against the captured sources, its own `status` can move to `synthesised` and `verification-status` to `source-traceable`.
 
-The full step-by-step prompt for this lives in `prompts/ingest-deep-research.md`; the template is `templates/deep-research-note.md`.
+The full step-by-step prompt for this lives in `prompts/ingest-deep-research.md`; the template is `skill/templates/deep-research-note.md`.
