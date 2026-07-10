@@ -240,6 +240,18 @@ The general pattern, regardless of host:
 
 See `integrations/` for six worked bootstraps: Claude Code, OpenAI Codex, Hermes, WikiLLM, Claude Cowork, and OpenClaw.
 
+### Declaring project context in AGENTS.md/CLAUDE.md
+
+`skill/` is deliberately generic and path-agnostic - it describes note types, workflow, and credibility rules, but has no way to know where a given project's actual notes live. Declare that context in the host project's own `AGENTS.md`/`CLAUDE.md` (or equivalent project-instructions file), not in `skill/` itself - that's what keeps `skill/` portable across different vaults and hosts.
+
+At minimum, declare:
+
+- The path to the knowledge base/vault the skill should read from and write to.
+- Any house-style choices this methodology deliberately leaves open (see "What this methodology does not require" above): folder layout, dash/language conventions.
+- Where structure notes live, if not alongside the notes they index.
+
+Without this, an agent invoking the skill has to guess or ask where to run the dedup check, where to create new notes, or where structure notes sit - every session, rather than once.
+
 ## Validation
 
 Two tiers of checks, not one. Tier 1 is mandatory and runs on every synthesis. Tier 2 is a full health check, run only on demand.
